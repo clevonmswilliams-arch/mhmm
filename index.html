@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Love ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(to bottom right, #ff9ecf, #ff4d88);
+    font-family: Arial, sans-serif;
+    color: white;
+    text-align: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Sparkle Background */
+body::before {
+    content: "";
+    position: absolute;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(white 1px, transparent 1px);
+    background-size: 50px 50px;
+    animation: sparkle 20s linear infinite;
+    opacity: 0.2;
+}
+
+@keyframes sparkle {
+    from { transform: translateY(0); }
+    to { transform: translateY(-200px); }
+}
+
+.container {
+    padding: 40px;
+    max-width: 900px;
+    margin: auto;
+    position: relative;
+    z-index: 1;
+}
+
+#typingText {
+    font-size: 18px;
+    line-height: 1.6;
+    min-height: 200px;
+}
+
+/* Main button */
+#firstBtn {
+    margin-top: 20px;
+    padding: 15px 30px;
+    font-size: 20px;
+    border: none;
+    border-radius: 30px;
+    background-color: white;
+    color: #ff4d88;
+    cursor: pointer;
+    transition: 0.3s;
+    z-index: 5;
+}
+
+#firstBtn:hover {
+    background-color: #ffe6f0;
+    transform: scale(1.1);
+}
+
+/* Popup */
+.popup {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.7);
+    background: white;
+    color: #ff4d88;
+    padding: 50px;
+    border-radius: 25px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.4);
+    font-size: 30px;
+    font-weight: bold;
+    opacity: 0;
+    transition: all 0.5s ease;
+    z-index: 10;
+    text-align: center;
+}
+
+.popup.show {
+    display: block;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+/* Glowing I LOVE YOU */
+.glow {
+    margin-top: 20px;
+    font-size: 40px;
+    font-weight: bold;
+    animation: glow 1.5s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #ff4d88, 0 0 20px #ff4d88; }
+    to { text-shadow: 0 0 20px #ff1a75, 0 0 40px #ff1a75; }
+}
+
+/* Buttons inside popup */
+.popup button {
+    display: inline-block;
+    margin: 15px 10px 0 10px;
+    padding: 12px 25px;
+    font-size: 18px;
+    border-radius: 25px;
+    border: none;
+    cursor: pointer;
+    background-color: #ff9ecf;
+    color: white;
+    transition: 0.3s;
+}
+
+.popup button:hover {
+    background-color: #ff4d88;
+    transform: scale(1.1);
+}
+
+/* Floating Hearts */
+.heart {
+    position: absolute;
+    font-size: 20px;
+    animation: floatUp 6s linear infinite;
+}
+
+@keyframes floatUp {
+    0% { bottom: -10%; opacity: 1; }
+    100% { bottom: 110%; opacity: 0; }
+}
+
+/* Confetti */
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    opacity: 0.9;
+    z-index: 100;
+    pointer-events: none;
+    border-radius: 50%;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <div id="typingText"></div>
+
+    <button id="firstBtn" onclick="showPopup()">Click Me ❤️</button>
+</div>
+
+<div class="popup" id="popupMessage">
+    Happy Valentine's Day my love Aliyah Philip ❤️
+    <div class="glow">I LOVE YOU</div>
+    <div style="margin-top:30px;">
+        <button id="secondBtn">One More Thing 💌</button>
+        <button id="mineBtn">Will You Be Mine? 💖</button>
+    </div>
+</div>
+
+<!-- Hidden YouTube Music -->
+<div style="display:none;">
+    <iframe id="musicFrame"
+        width="0"
+        height="0"
+        src=""
+        frameborder="0"
+        allow="autoplay">
+    </iframe>
+</div>
+
+<script>
+// Typing animation
+const text = `I love you, you genuinely make me smile always when we just on calls even though I hate when people call me but with you it's different. I don't know how to explain it honestly. I love you. I know not everything is going to be perfect with us but I will always try my best. I know this isn't really much and I don't even know if you might like this but I hope it still makes you smile even a tiny bit. And honestly the first time we met I would never have guessed how much you mean to me at this moment and how much I enjoy just chilling with you on the phone and I can't wait for us to go out likeeeeee you know. I'm not really good with this love paragraph thing but I tried my best. I hope you understood what I mean by I LOVE YOU.`;
+let i = 0;
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("typingText").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 30);
+    }
+}
+typeWriter();
+
+// Show popup and buttons
+function showPopup() {
+    const popup = document.getElementById("popupMessage");
+    popup.classList.add("show");
+
+    document.getElementById("secondBtn").onclick = secondSurprise;
+    document.getElementById("mineBtn").onclick = willYouBeMine;
+
+    document.getElementById("musicFrame").src =
+        "https://www.youtube.com/embed/qV5lzRHrGeg?autoplay=1&loop=1&playlist=qV5lzRHrGeg";
+}
+
+// Secondary button actions
+function secondSurprise() {
+    alert("No matter what happens, I choose you. Every time. ❤️");
+}
+
+function willYouBeMine() {
+    alert("Will you be mine forever? 💖");
+    launchConfetti();
+}
+
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 400);
+
+// Confetti
+function launchConfetti() {
+    for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.backgroundColor = `hsl(${Math.random()*360}, 100%, 70%)`;
+        document.body.appendChild(confetti);
+
+        let animationTime = Math.random() * 2000 + 2000;
+        confetti.animate([
+            { transform: `translateY(0px) rotate(0deg)` },
+            { transform: `translateY(${window.innerHeight}px) rotate(${Math.random()*720}deg)` }
+        ], { duration: animationTime, easing: 'ease-out' });
+
+        setTimeout(() => confetti.remove(), animationTime);
+    }
+}
+</script>
+
+</body>
+</html>
